@@ -48,7 +48,7 @@ Use the "Open PGN file" button to open this file and you can practice this puzzl
 
 The PGN file can have any number of puzzles or games so you can work through a set in one shot.
 
-## Features
+# Features
 This tool has a number of features that you might find useful:
 * Auto move to next puzzle - Automatically advances to the next puzzle/game upon completion of the current one
 * Play both sides - Allows the player to play both sides of the puzzle/game
@@ -79,7 +79,7 @@ Once a test group is completed, tool displays the following performance informat
 
 ![Screenshot 2  - Results](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main/screenshot2.png)
 
-## Download to CSV
+# Download to CSV
 Upon completion of a set you will have the option to download a CSV file of your performance via the "Download to CSV" button on the results screen.  This file can then be opened up in spreadsheet programs like Excel or Google Sheets and can function as a way to keep track of your progress.  By default, the CSV file will include all the header information so you know what each column contains.  You can disable the headers for subsequent entries via the settings menu.  
 
 The CSV file contains the following columns:
@@ -103,16 +103,16 @@ By default, when you complete a set your performance is automatically copied to 
 
 You can disable the automatic copying of the data to the clipboard via the settings menu.
 
-## Custom piece sets
+# Customization
+## Custom piece sets ##
 If you are hosting this application on your own server, you can add additional piece sets by following the instructions in the piece-list.js file. 
 
-## Custom board color
+## Custom board color ##
 You can specify the exact color you would like for both the light and dark squares via the settings menu. Clicking on either value will display a color picker which you can use to select your color.  Clicking anywhere else will close the color picker.  If you have a specific RGB value in mind, you can simply type or paste it in instead.  
 
 ![Screenshot 3 - Color Picker](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main/screenshot3.png)
 
-
-## Default settings via PGN Tags
+# Default settings via PGN Tags
 You can set the default options via custom tags in the PGN.  For example, if you have a set of puzzles/games that you always want to be in random order, you can add a tag to the top of the PGN and it will automatically check the Randomize box when the file is loaded.
 Here is the example PGN with the randomize setting turned on.
 ```
@@ -144,7 +144,7 @@ You can use any combination of the above tags.  Just insert the desired tag(s) a
 
 **Note** The only exception is selecting both "Play both sides" and "Play opposite side" at the same time (which is nonsensical). Any PGN file setting both of these options via the custom tags will have them both ignored. In this situation, update your PGN to remove one of these tags in order to set "Play both sides" **OR** "Play opposite side".
 
-## Known limitations
+# Known limitations
 * The PGN parser ignores variations in a PGN file.  Attempting to use a PGN with these will not work and will only play the "main-line".  If you want to work a line that has variations, break out each variation into its own entry in the PGN.
 
 For example, the following PGN shows a position where the black king has two possible moves recorded after Qe5+:
@@ -186,7 +186,7 @@ If you want to host a copy on your own environment and/or make changes:
 1. Download & extract the zip into a folder and start a web server from there.
 2. In a browser, point to ```index.html```.  On my own setup, the URL is ```localhost:8000/index.html``` but may be different for your setup.  Refer to your web server for details.
 
-## Usage
+# Usage
 1. Click on "Open PGN File"
 2. Navigate to the desired PGN file and then click on OK
 3. Place a checkmark next to any desired features (such as random, flipped, play both sides)
@@ -198,7 +198,7 @@ If you want to host a copy on your own environment and/or make changes:
 
 You can then start a new PGN file by repeating these steps.
 
-## References
+# References
 Built with the help of the following projects:
 * [chess.js](https://github.com/jhlywa/chess.js) chess.js is a TypeScript chess library used for chess move generation/validation, piece placement/movement, and check/checkmate/stalemate detection - basically everything but the AI.
 * [pgn-parser](https://github.com/mliebelt/pgn-parser): Javascript library to allow reading of a PGN (Portable Game Notation) chess game notation, and providing the result as JSON.
@@ -208,16 +208,16 @@ Built with the help of the following projects:
 * [jquery-wheelcolorpicker](https://github.com/fujaru/jquery-wheelcolorpicker/tree/master) A jQuery plugin to add color picker functionality to HTML form inputs in round color wheel style.
 
 
-## Possible ideas for improvements/features/roadmap
+# Possible ideas for improvements/features/roadmap
 
-### Visual/UI ###
+## Visual/UI ##
 * I'm looking at possibly incorporating the next major release of chessboardjs which may be better suited for use on mobile since it allows things like tapping instead of just dragging pieces.  
 * Possibly adding support for more PGN tags.
 * Reporting capabilities such as graphs/charts replicating what I'm currently doing in Excel.
 * Sound effects when moving the pieces, capturing, etc.
 * Annotation support
 
-### Functionality ###
+## Functionality ##
 * User data storage to save progress and allow for resuming progress through a set if the browser is closed.
 * Add a way to organize all the PGNs I want to test as part of a larger structure so that I would be able to choose from a defined list which includes the info on the PGN file to use along with the desired settings.
 * Connected with the point above, maybe introduce some sort of spaced reptition capability or have the tool automatically drill you from the list based on when last drilled or performance.
