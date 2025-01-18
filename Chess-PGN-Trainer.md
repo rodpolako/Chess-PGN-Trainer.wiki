@@ -14,6 +14,56 @@ See the sample PGN files in the /examples folder for more information.  The samp
 [A live online copy of tool is available here](https://rodpolako.github.io/)
 
 ![Screenshot 1 - Main Screen](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main/screenshot.png)
+# Features
+This tool has a number of features that you might find useful:
+* Auto move to next puzzle - Automatically advances to the next puzzle/game upon completion of the current one
+* Play both sides - Allows the player to play both sides of the puzzle/game
+* Randomize - Presents the puzzles/games in the set in a random order
+* Flipped - Allows you to play the puzzle/game from the other side of the board.  May help to develop sense when a given tactic is being used on you.
+* Play Opposite Side - Allows the player to go second instead and makes the computer play the first move from the PGN.  Useful for when you want to practice opening defenses instead of puzzles.  For example, if you wanted to practice a defense as black, load a PGN with the move order you want to practice and this feature will play as white and play the moves in the PGN while you play the response.  Recommended that you use the Flipped option in conjunction with this one.
+* Analysis board - More useful for puzzles, this option generates a link to a Lichess analysis board of the currently displayed puzzle as per the PGN. Useful when you want to analyze a specific puzzle during a run in order to analyze or troubleshoot.  This will place a link below the title of the puzzle which if clicked will open an analysis board in Lichess with the position in a new tab.
+* Pause - Useful if you are doing a large number of puzzles/games and need to step away.  Click on the pause button and the board will clear and the timer will stop.  Click Resume in order to continue.  Your elapsed time will not include the paused time.
+* Hints - You can press the hint button at any time during a puzzle/game to see the next expected move.  Just know that if a hint is used, it will be counted as an error in your performance.
+* Restart/replay - You can repeat the current puzzle/game set upon completion with a single click. Useful if you want to try again with the same settings.  When the current set is complete, just click on "Restart" to try the current PGN file again.  If you want, you can choose different settings like random, flipped, etc. before restarting.
+* Feature settings via PGN Tags - You can configure a PGN to set a default combination of features by adding the relevant tag to the top of the PGN.  Details below.
+* Responsive design allows the app to be used in either portrait or landscape mode which means that it is able to be used on phones and tablets along with desktop.
+* Choice of multiple piece designs - Note this will reset the board so don't change sets while in the middle of puzzle set.
+* Ability to specify custom board colors either by manual entry or color picking 
+* Dark mode
+* Ability to copy results to clipboard ready to paste into a spreadsheet. 
+* Ability to export results to CSV file along with setting to include the headers
+* Ability to add additional piece sets (either PNG for SVG) for hosted instances only.  Not available on github.io page.
+
+
+# Setup Instructions
+If you just want to use the trainer and and not bother hosting the page yourself, you can just use the live link [here](https://rodpolako.github.io/).  The latest version of the trainer will always be hosted there.
+
+If you want to host a copy on your own environment and/or make changes:
+1. Download & extract the zip into a folder and start a web server from there.
+2. In a browser, point to ```index.html```.  On my own setup, the URL is ```localhost:8000/index.html``` but may be different for your setup.  Refer to your web server for details.
+
+# Usage
+1. Click on "Open PGN File"
+2. Navigate to the desired PGN file and then click on OK
+3. Place a checkmark next to any desired features (such as random, flipped, play both sides)
+4. When ready, click on start and the first puzzle in the set will be displayed and you can make your first move.
+5. When the puzzle/game is finished, the next puzzle/game in the set will be automatically loaded
+6. When the set of puzzles/games is complete, your final stats will be displayed.
+7. You can pause any time if you need to step away.
+8. If you get stuck you can get a hint by clicking the hint button.
+
+You can then start a new PGN file by repeating these steps.
+
+Once a test group is completed, tool displays the following performance information:
+* Number of errors
+* Time to completion
+* Average time per puzzle/game (Calculated)
+* Error rate (Calculated)
+
+![Screenshot 2  - Results](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main/screenshot2.png)
+
+
+# The PGN File format
 
 PGN Files need only three parts:
 * FEN - The representation of the board and associated information. Only needed to set up the board in a specific position.  If practicing games/openings this is not required.
@@ -48,36 +98,7 @@ Use the "Open PGN file" button to open this file and you can practice this puzzl
 
 The PGN file can have any number of puzzles or games so you can work through a set in one shot.
 
-# Features
-This tool has a number of features that you might find useful:
-* Auto move to next puzzle - Automatically advances to the next puzzle/game upon completion of the current one
-* Play both sides - Allows the player to play both sides of the puzzle/game
-* Randomize - Presents the puzzles/games in the set in a random order
-* Flipped - Allows you to play the puzzle/game from the other side of the board.  May help to develop sense when a given tactic is being used on you.
-* Play Opposite Side - Allows the player to go second instead and makes the computer play the first move from the PGN.  Useful for when you want to practice opening defenses instead of puzzles.  For example, if you wanted to practice a defense as black, load a PGN with the move order you want to practice and this feature will play as white and play the moves in the PGN while you play the response.  Recommended that you use the Flipped option in conjunction with this one.
-* Analysis board - More useful for puzzles, this option generates a link to a Lichess analysis board of the currently displayed puzzle as per the PGN. Useful when you want to analyze a specific puzzle during a run in order to analyze or troubleshoot.  This will place a link below the title of the puzzle which if clicked will open an analysis board in Lichess with the position in a new tab.
-* Pause - Useful if you are doing a large number of puzzles/games and need to step away.  Click on the pause button and the board will clear and the timer will stop.  Click Resume in order to continue.  Your elapsed time will not include the paused time.
-* Hints - You can press the hint button at any time during a puzzle/game to see the next expected move.  Just know that if a hint is used, it will be counted as an error in your performance.
-* Restart/replay - You can repeat the current puzzle/game set upon completion with a single click. Useful if you want to try again with the same settings.  When the current set is complete, just click on "Restart" to try the current PGN file again.  If you want, you can choose different settings like random, flipped, etc. before restarting.
-* Feature settings via PGN Tags - You can configure a PGN to set a default combination of features by adding the relevant tag to the top of the PGN.  Details below.
-* Responsive design allows the app to be used in either portrait or landscape mode which means that it is able to be used on phones and tablets along with desktop.
-* A settings menu which gives the following options:
-  
-   * Choice of multiple piece designs - Note this will reset the board so don't change sets while in the middle of puzzle set.
-   * Ability to specify custom board colors either by manual entry or color picking 
-   * Dark mode
-  
-* Ability to copy results to clipboard ready to paste into a spreadsheet. 
-* Ability to export results to CSV file along with setting to include the headers
-* Ability to add additional piece sets (either PNG for SVG) for hosted instances only.  Not available on github.io page.
 
-Once a test group is completed, tool displays the following performance information:
-* Number of errors
-* Time to completion
-* Average time per puzzle/game (Calculated)
-* Error rate (Calculated)
-
-![Screenshot 2  - Results](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main/screenshot2.png)
 
 # Download to CSV
 Upon completion of a set you will have the option to download a CSV file of your performance via the "Download to CSV" button on the results screen.  This file can then be opened up in spreadsheet programs like Excel or Google Sheets and can function as a way to keep track of your progress.  By default, the CSV file will include all the header information so you know what each column contains.  You can disable the headers for subsequent entries via the settings menu.  
@@ -102,15 +123,6 @@ Note: The round value is the only field that will require manual entry after pas
 By default, when you complete a set your performance is automatically copied to the clipboard which is useful for pasting into a new row of a spreadsheet containing your prior results.  It is recommended you download the CSV on your first run through and then open in Excel or Google Sheets.  With the spreadsheet open, you can then simply paste your results to a new line.  If needed, you can always re-copy your performace back to the clipboard by clicking on the "Copy results to clipboard" button on the results screen.
 
 You can disable the automatic copying of the data to the clipboard via the settings menu.
-
-# Customization
-## Custom piece sets ##
-If you are hosting this application on your own server, you can add additional piece sets by following the instructions in the piece-list.js file. 
-
-## Custom board color ##
-You can specify the exact color you would like for both the light and dark squares via the settings menu. Clicking on either value will display a color picker which you can use to select your color.  Clicking anywhere else will close the color picker.  If you have a specific RGB value in mind, you can simply type or paste it in instead.  
-
-![Screenshot 3 - Color Picker](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main/screenshot3.png)
 
 # Default settings via PGN Tags
 You can set the default options via custom tags in the PGN.  For example, if you have a set of puzzles/games that you always want to be in random order, you can add a tag to the top of the PGN and it will automatically check the Randomize box when the file is loaded.
@@ -179,25 +191,15 @@ Some PGNs contain data that the parser does not handle well.  Examples include e
 ## Error loading PGN file
 If you have an issue opening a specific PGN file the app will display a pop up and indicate the issue that the parser has found.  It will also show you how many games/puzzles were successfully loaded prior to the error.  For example, if the app tells you that 5 puzzles/games were loaded successfully, then the issue is with the sixth puzzle/game in the PGN.  Use the error message to help guide you on fixing the issue with the sixth puzzle/game and then try loading it again.
 
-## Setup Instructions
-If you just want to use the trainer and and not bother hosting the page yourself, you can just use the live link [here](https://rodpolako.github.io/).  The latest version of the trainer will always be hosted there.
 
-If you want to host a copy on your own environment and/or make changes:
-1. Download & extract the zip into a folder and start a web server from there.
-2. In a browser, point to ```index.html```.  On my own setup, the URL is ```localhost:8000/index.html``` but may be different for your setup.  Refer to your web server for details.
+# Customization
+## Custom piece sets ##
+If you are hosting this application on your own server, you can add additional piece sets by following the instructions in the piece-list.js file. 
 
-# Usage
-1. Click on "Open PGN File"
-2. Navigate to the desired PGN file and then click on OK
-3. Place a checkmark next to any desired features (such as random, flipped, play both sides)
-4. When ready, click on start and the first puzzle in the set will be displayed and you can make your first move.
-5. When the puzzle/game is finished, the next puzzle/game in the set will be automatically loaded
-6. When the set of puzzles/games is complete, your final stats will be displayed.
-7. You can pause any time if you need to step away.
-8. If you get stuck you can get a hint by clicking the hint button.
+## Custom board color ##
+You can specify the exact color you would like for both the light and dark squares via the settings menu. Clicking on either value will display a color picker which you can use to select your color.  Clicking anywhere else will close the color picker.  If you have a specific RGB value in mind, you can simply type or paste it in instead.  
 
-You can then start a new PGN file by repeating these steps.
-
+![Screenshot 3 - Color Picker](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main/screenshot3.png)
 # References
 Built with the help of the following projects:
 * [chess.js](https://github.com/jhlywa/chess.js) chess.js is a TypeScript chess library used for chess move generation/validation, piece placement/movement, and check/checkmate/stalemate detection - basically everything but the AI.
@@ -208,7 +210,7 @@ Built with the help of the following projects:
 * [jquery-wheelcolorpicker](https://github.com/fujaru/jquery-wheelcolorpicker/tree/master) A jQuery plugin to add color picker functionality to HTML form inputs in round color wheel style.
 
 
-# Possible ideas for improvements/features/roadmap
+# Possible ideas for improvements / features / roadmap
 
 ## Visual/UI ##
 * I'm looking at possibly incorporating the next major release of chessboardjs which may be better suited for use on mobile since it allows things like tapping instead of just dragging pieces.  
