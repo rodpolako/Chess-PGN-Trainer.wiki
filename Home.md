@@ -33,6 +33,8 @@ This tool has a number of features that you might find useful:
 * Ability to copy results to clipboard ready to paste into a spreadsheet. 
 * Ability to export results to CSV file along with setting to include the headers
 * Ability to add additional piece sets (either PNG for SVG) for hosted instances only.  Not available on github.io page.
+* Support for annotations - Comments in PGN files will display in the annotation panel to the left of the board.  Annotations can use HTML tags so the PGN comments can be fully featured with things like headings, bullets, bold, italics, links, thumbnails, video, etc. If present, annotations will display while completing the puzzle.  Board-level annotations, like circles and arrows is not yet available, but planned.  
+**Note:** The annotation panel will only be available on screens wider than 992 pixels (1024 or higher recommended).
 
 
 # Setup Instructions
@@ -207,20 +209,19 @@ Built with the help of the following projects:
 * [chessboardjs](https://github.com/oakmac/chessboardjs/) chessboard.js is a standalone JavaScript Chess Board. It is designed to be "just a board" and expose a powerful API so that it can be used in different ways.
 * [pawn-promotion](https://github.com/siansell/pawn-promotion) Quick and dirty example showing one approach to pawn promotion with chessboard.js and chess.js.
 * [lichess-org/lila](https://github.com/lichess-org/lila/tree/master) Lila (li[chess in sca]la) is a free online chess game server focused on realtime gameplay and ease of use.
-* [jquery-wheelcolorpicker](https://github.com/fujaru/jquery-wheelcolorpicker/tree/master) A jQuery plugin to add color picker functionality to HTML form inputs in round color wheel style.
+* [jQuery MiniColors](https://github.com/claviska/jquery-minicolors) A tiny color picker built on jQuery.
 
 # Possible ideas for improvements / features / roadmap
 
-## Visual/UI ##
-* I'm looking at possibly incorporating the next major release of chessboardjs which may be better suited for use on mobile since it allows things like tapping instead of just dragging pieces.  
-* Possibly adding support for more PGN tags.
+### Visual/UI ###
+* Upgrade to chessboardjs2 or another board (chessground?) which will allow for arrows and circles on the board as well as better support for touch/tap moves on mobile.  The PGN Parser has the drawing data, but the current board does not render them.
+* Support for more PGN tags such as the Seven Tag Roster (STR)
 * Reporting capabilities such as graphs/charts replicating what I'm currently doing in Excel.
 * Sound effects when moving the pieces, capturing, etc.
-* Annotation support
 
-## Functionality ##
+
+### Functionality ###
+* Support for variations in the PGN.  Separating out variations into individual games will no longer be needed if I can implement this. It will require an update to the PGN Parser logic to make use of the .variations property to then split the variants out. It is feasible, just complex.
 * User data storage to save progress and allow for resuming progress through a set if the browser is closed.
 * Add a way to organize all the PGNs I want to test as part of a larger structure so that I would be able to choose from a defined list which includes the info on the PGN file to use along with the desired settings.
 * Connected with the point above, maybe introduce some sort of spaced reptition capability or have the tool automatically drill you from the list based on when last drilled or performance.
-* Adding text-to-speech so the app can announce moves and maybe speech recognition in order to play moves.  Not sure about this one yet.
-* Fork the PGN-Parser and extend it to also read variations and load each variation as another puzzle and resolve other bugs.  Alternatively, write my own parser.
