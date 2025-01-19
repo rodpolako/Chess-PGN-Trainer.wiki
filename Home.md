@@ -162,6 +162,22 @@ Note: There is an excellent freeware tool called [PGN Extract](https://www.cs.ke
 ```
 pgn-extract input.pgn --output output.pgn --splitvariants
 ```
+## The MoveColor Tag
+* Support for a custom ```MoveColor``` PGN tag has been added which gives the ability to specify color to move when FEN indicates otherwise. This is used when puzzles are mixed where they **sometimes** make the first move to show you the move that led to the puzzle position.  If ALL puzzles in a set provide the first move and expect you to solve from the second (like Lichess), then the already existing "play opposite side" & "flipped" feature combo handles this and you don't need to have a separate tag.
+
+The presence of this tag in a game will override the FEN.  Note:  Unlike the other tags which just go to the top of the file, this tag is at a per game level so it needs to be with the other tags for each game you need this functionality for.
+
+Here is how it goes:
+
+| FEN Position starts with:   | MoveColor states:   | Player makes:   |
+|:-------------|:-------------|:-------------|
+|white | white | 1st move as white |
+|white | black | 2nd move and plays as black and board will flip |
+|black | white | 2nd move and plays as white and board will flip |
+|black | black | 1st move as black |
+
+To use this tag and force which side the user plays just add a ```[MoveColor "w"]``` (for white) and ```[MoveColor "b"]``` (for black) to any game in a PGN.
+
 ## Non-standard PGNs
 Some PGNs contain data that the parser does not handle well.  Examples include embedded commands (such as {[%evp]}).  If you are having difficulty opening a file, remove non-essential components and try again.  
 
