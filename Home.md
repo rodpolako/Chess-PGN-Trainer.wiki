@@ -123,6 +123,7 @@ The available tags are:
 * ```[PGNTrainerRandomize "1"]``` - This will check the "Randomize" option
 * ```[PGNTrainerFlipped "1"]``` - This will check the "Flipped" option
 * ```[PGNTrainerAnalysisLink "1"]``` - This will check the "Analysis board" option
+* ```[PGNTrainerNextButton "1"]``` - This will check the "Next button" option
 
 The value of the tag has to be 1 in order to activate.  Any other value or omission of the tag entirely will be ignored.
 
