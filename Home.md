@@ -100,7 +100,7 @@ Use the "Open PGN file" button to open this file and you can practice this puzzl
 
 The PGN file can have any number of puzzles or games so you can work through a set in one shot.
 
-# Default settings via PGN Tags
+## Default settings via PGN Tags
 You can set the default options via custom tags in the PGN.  For example, if you have a set of puzzles/games that you always want to be in random order, you can add a tag to the top of the PGN and it will automatically check the Randomize box when the file is loaded.
 Here is the example PGN with the randomize setting turned on.
 ```
