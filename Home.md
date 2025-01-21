@@ -208,7 +208,6 @@ Built with the help of the following projects:
 
 
 ### Functionality ###
-* Support for variations in the PGN.  Separating out variations into individual games will no longer be needed if I can implement this. It will require an update to the PGN Parser logic to make use of the .variations property to then split the variants out. It is feasible, just complex.
 * User data storage to save progress and allow for resuming progress through a set if the browser is closed.
 * Add a way to organize all the PGNs I want to test as part of a larger structure so that I would be able to choose from a defined list which includes the info on the PGN file to use along with the desired settings.
 * Connected with the point above, maybe introduce some sort of spaced reptition capability or have the tool automatically drill you from the list based on when last drilled or performance.
