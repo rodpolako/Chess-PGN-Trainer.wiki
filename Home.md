@@ -133,35 +133,6 @@ You can use any combination of the above tags.  Just insert the desired tag(s) a
 
 **Note** The only exception is selecting both "Play both sides" and "Play opposite side" at the same time (which is nonsensical). Any PGN file setting both of these options via the custom tags will have them both ignored. In this situation, update your PGN to remove one of these tags in order to set "Play both sides" **OR** "Play opposite side".
 
-# Known limitations
-* The PGN parser ignores variations in a PGN file.  Attempting to use a PGN with these will not work and will only play the "main-line".  If you want to work a line that has variations, break out each variation into its own entry in the PGN.
-
-For example, the following PGN shows a position where the black king has two possible moves recorded after Qe5+:
-```
-[Event "?"]
-[FEN "r1r1k3/5p2/3K4/2Q5/8/8/8/8 w - - 1 1"]
-
-1. Qe5+ Kf8 (1... Kd8 2. Qe7#) 2. Qh8# 1-0
-```
-Loading this PGN as-is will result in the tool indicating that there is only 1 puzzle, the main line. To get the tool to test the main line and the variation, copy the entry and show each variation separately.  Like this:
-
-```
-[Event "?"]
-[FEN "r1r1k3/5p2/3K4/2Q5/8/8/8/8 w - - 1 1"]
-
-1. Qe5+ Kf8 2. Qh8# 1-0
-
-[Event "?"]
-[FEN "r1r1k3/5p2/3K4/2Q5/8/8/8/8 w - - 1 1"]
-
-1. Qe5+ Kd8 2. Qe7# 1-0
-```
-In this way, the tool will see that there are two puzzles and test both.
-
-Note: There is an excellent freeware tool called [PGN Extract](https://www.cs.kent.ac.uk/people/staff/djb/pgn-extract/) that can take a file with variants and split each variant into a separate game suitable for this app.  Here is example usage of this tool to take **input.pgn** which has variants and save it to a new file called **output.pgn** with the variants saved as separate games:
-```
-pgn-extract input.pgn --output output.pgn --splitvariants
-```
 ## The MoveColor Tag
 * Support for a custom ```MoveColor``` PGN tag has been added which gives the ability to specify color to move when FEN indicates otherwise. This is used when puzzles are mixed where they **sometimes** make the first move to show you the move that led to the puzzle position.  If ALL puzzles in a set provide the first move and expect you to solve from the second (like Lichess), then the already existing "play opposite side" & "flipped" feature combo handles this and you don't need to have a separate tag.
 
