@@ -13,7 +13,7 @@ See the sample PGN files in the /examples folder for more information.  The samp
 
 [A live online copy of tool is available here](https://rodpolako.github.io/)
 
-![Screenshot 1 - Main Screen](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main/screenshot.png)
+![Screenshot 1 - Main Screen](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main/screenshots/screenshot.png)
 # Features
 This tool has a number of features that you might find useful:
 * Auto move to next puzzle - Automatically advances to the next puzzle/game upon completion of the current one
@@ -63,7 +63,7 @@ Once a test group is completed, tool displays the following performance informat
 * Average time per puzzle/game (Calculated)
 * Error rate (Calculated)
 
-![Screenshot 2  - Results](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main/screenshot2.png)
+![Screenshot 2  - Results](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main/screenshots/screenshot2.png)
 
 
 # The PGN File format
@@ -185,7 +185,7 @@ You can disable the automatic copying of the data to the clipboard via the setti
 ## Custom board color ##
 You can specify the exact color you would like for both the light and dark squares via the settings menu. Clicking on either value will display a color picker which you can use to select your color.  Clicking anywhere else will close the color picker.  If you have a specific RGB value in mind, you can simply type or paste it in instead.  
 
-![Screenshot 3 - Color Picker](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main/screenshot3.png)
+![Screenshot 3 - Color Picker](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main/screenshots/screenshot3.png)
 
 ## Custom piece sets ##
 You can change the piece set by choosing another option from the dropdown. If you are hosting this application on your own server, you can add additional piece sets by following the instructions in the piece-list.js file. 
