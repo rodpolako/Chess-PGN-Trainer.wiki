@@ -156,7 +156,7 @@ Some PGNs contain data that the parser does not handle well.  If you are having 
 ## Error loading PGN file
 If you have an issue opening a specific PGN file the app will display a pop up and indicate the issue that the parser has found.  It will also show you how many games/puzzles were successfully loaded prior to the error.  For example, if the app tells you that 5 puzzles/games were loaded successfully, then the issue is with the sixth puzzle/game in the PGN.  Use the error message to help guide you on fixing the issue with the sixth puzzle/game and then try loading it again.
 
-## Download to CSV ##
+# Download to CSV
 Upon completion of a set you will have the option to download a CSV file of your performance via the "Download to CSV" button on the results screen.  This file can then be opened up in spreadsheet programs like Excel or Google Sheets and can function as a way to keep track of your progress.  By default, the CSV file will include all the header information so you know what each column contains.  You can disable the headers for subsequent entries via the settings menu.  
 
 The CSV file contains the following columns:
@@ -179,25 +179,6 @@ Note: The round value is the only field that will require manual entry after pas
 By default, when you complete a set your performance is automatically copied to the clipboard which is useful for pasting into a new row of a spreadsheet containing your prior results.  It is recommended you download the CSV on your first run through and then open in Excel or Google Sheets.  With the spreadsheet open, you can then simply paste your results to a new line.  If needed, you can always re-copy your performance back to the clipboard by clicking on the "Copy results to clipboard" button on the results screen.
 
 You can disable the automatic copying of the data to the clipboard via the settings menu.
-
-## Download to CSV ##
-Upon completion of a set you will have the option to download a CSV file of your performance via the "Download to CSV" button on the results screen.  This file can then be opened up in spreadsheet programs like Excel or Google Sheets and can function as a way to keep track of your progress.  By default, the CSV file will include all the header information so you know what each column contains.  You can disable the headers for subsequent entries via the settings menu.  
-
-The CSV file contains the following columns:
-| Column Name   | Description   |
-|:-------------|:-------------|
-| date | The date the run was completed | 
-| filename | The filename of the PGN | 
-| round | The round for this file (see note below) | 
-| series | The value of the first event tag in the PGN | 
-| mode | Indicates if the puzzles this set were completed in random or sequential order | 
-| setlength | The total number of puzzles in this set | 
-| errors | The number of errors on this set | 
-| totaltime | The total time spent on this set | 
-| avgtime | The average time spent per puzzle | 
-| errorrate | The average error rate | 
-
-Note: The round value is the only field that will require manual entry after pasting. The idea is that you would manually increase the number for each row for a specific PGN file.  For example, if a given PGN is run for the first time, you would set the round value to 1.  On the next run of the same PGN, you would paste the second results below the first set and you would record 2 for the round.  In this way, you would be able to track your progress for a given PGN file over time.
 
 # Settings & Customization
 
