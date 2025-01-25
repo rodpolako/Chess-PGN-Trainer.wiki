@@ -151,13 +151,12 @@ Here is how it goes:
 To use this tag and force which side the user plays just add a ```[MoveColor "w"]``` (for white) and ```[MoveColor "b"]``` (for black) to any game in a PGN.
 
 ## Non-standard PGNs
-Some PGNs contain data that the parser does not handle well.  Examples include embedded commands (such as {[%evp]}).  If you are having difficulty opening a file, remove non-essential components and try again.  
+Some PGNs contain data that the parser does not handle well.  If you are having difficulty opening a file, remove non-essential components and try again.  
 
 ## Error loading PGN file
 If you have an issue opening a specific PGN file the app will display a pop up and indicate the issue that the parser has found.  It will also show you how many games/puzzles were successfully loaded prior to the error.  For example, if the app tells you that 5 puzzles/games were loaded successfully, then the issue is with the sixth puzzle/game in the PGN.  Use the error message to help guide you on fixing the issue with the sixth puzzle/game and then try loading it again.
 
-
-# Download to CSV
+## Download to CSV ##
 Upon completion of a set you will have the option to download a CSV file of your performance via the "Download to CSV" button on the results screen.  This file can then be opened up in spreadsheet programs like Excel or Google Sheets and can function as a way to keep track of your progress.  By default, the CSV file will include all the header information so you know what each column contains.  You can disable the headers for subsequent entries via the settings menu.  
 
 The CSV file contains the following columns:
@@ -177,18 +176,47 @@ The CSV file contains the following columns:
 Note: The round value is the only field that will require manual entry after pasting. The idea is that you would manually increase the number for each row for a specific PGN file.  For example, if a given PGN is run for the first time, you would set the round value to 1.  On the next run of the same PGN, you would paste the second results below the first set and you would record 2 for the round.  In this way, you would be able to track your progress for a given PGN file over time.
 
 ## Copy results to clipboard
-By default, when you complete a set your performance is automatically copied to the clipboard which is useful for pasting into a new row of a spreadsheet containing your prior results.  It is recommended you download the CSV on your first run through and then open in Excel or Google Sheets.  With the spreadsheet open, you can then simply paste your results to a new line.  If needed, you can always re-copy your performace back to the clipboard by clicking on the "Copy results to clipboard" button on the results screen.
+By default, when you complete a set your performance is automatically copied to the clipboard which is useful for pasting into a new row of a spreadsheet containing your prior results.  It is recommended you download the CSV on your first run through and then open in Excel or Google Sheets.  With the spreadsheet open, you can then simply paste your results to a new line.  If needed, you can always re-copy your performance back to the clipboard by clicking on the "Copy results to clipboard" button on the results screen.
 
 You can disable the automatic copying of the data to the clipboard via the settings menu.
 
-# Customization
-## Custom piece sets ##
-If you are hosting this application on your own server, you can add additional piece sets by following the instructions in the piece-list.js file. 
+## Download to CSV ##
+Upon completion of a set you will have the option to download a CSV file of your performance via the "Download to CSV" button on the results screen.  This file can then be opened up in spreadsheet programs like Excel or Google Sheets and can function as a way to keep track of your progress.  By default, the CSV file will include all the header information so you know what each column contains.  You can disable the headers for subsequent entries via the settings menu.  
+
+The CSV file contains the following columns:
+| Column Name   | Description   |
+|:-------------|:-------------|
+| date | The date the run was completed | 
+| filename | The filename of the PGN | 
+| round | The round for this file (see note below) | 
+| series | The value of the first event tag in the PGN | 
+| mode | Indicates if the puzzles this set were completed in random or sequential order | 
+| setlength | The total number of puzzles in this set | 
+| errors | The number of errors on this set | 
+| totaltime | The total time spent on this set | 
+| avgtime | The average time spent per puzzle | 
+| errorrate | The average error rate | 
+
+Note: The round value is the only field that will require manual entry after pasting. The idea is that you would manually increase the number for each row for a specific PGN file.  For example, if a given PGN is run for the first time, you would set the round value to 1.  On the next run of the same PGN, you would paste the second results below the first set and you would record 2 for the round.  In this way, you would be able to track your progress for a given PGN file over time.
+
+# Settings & Customization
 
 ## Custom board color ##
 You can specify the exact color you would like for both the light and dark squares via the settings menu. Clicking on either value will display a color picker which you can use to select your color.  Clicking anywhere else will close the color picker.  If you have a specific RGB value in mind, you can simply type or paste it in instead.  
 
 ![Screenshot 3 - Color Picker](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main/screenshot3.png)
+
+## Custom piece sets ##
+You can change the piece set by choosing another option from the dropdown. If you are hosting this application on your own server, you can add additional piece sets by following the instructions in the piece-list.js file. 
+
+## Piece speed ##
+You can adjust the speed of the pieces via the slider available in the settings menu.  Move the slider towards "slow" to make the pieces move slower and "fast" to make the moves happen nearly instantly.
+
+## Dark mode ##
+Turn this feature on in order to use the application in dark mode.
+
+## Show legal moves ##
+By default, whenever you pick up a piece all the allowable squares to move that piece to have a dot.  You can turn off this feature here.
 
 # References
 Built with the help of the following projects:
@@ -201,13 +229,13 @@ Built with the help of the following projects:
 # Possible ideas for improvements / features / roadmap
 
 ### Visual/UI ###
-* Upgrade to chessboardjs2 or another board (chessground?) which will allow for arrows and circles on the board as well as better support for touch/tap moves on mobile.  The PGN Parser has the drawing data, but the current board does not render them.
-* Support for more PGN tags such as the Seven Tag Roster (STR)
+* Support for touch/tap moves on mobile.
+* Support for more PGN tags such as the Seven Tag Roster (STR)?
 * Reporting capabilities such as graphs/charts replicating what I'm currently doing in Excel.
 * Sound effects when moving the pieces, capturing, etc.
-
+* Localisation support to enable the app to be used in different languages.
 
 ### Functionality ###
 * User data storage to save progress and allow for resuming progress through a set if the browser is closed.
 * Add a way to organize all the PGNs I want to test as part of a larger structure so that I would be able to choose from a defined list which includes the info on the PGN file to use along with the desired settings.
-* Connected with the point above, maybe introduce some sort of spaced reptition capability or have the tool automatically drill you from the list based on when last drilled or performance.
+* Connected with the point above, maybe introduce some sort of spaced repetition capability or have the tool automatically drill you from the list based on when last drilled or performance. Look at maybe using the Anki library for this.  Need to work out the data storage situation first.
