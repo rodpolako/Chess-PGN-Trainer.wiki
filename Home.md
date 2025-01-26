@@ -48,7 +48,7 @@ If you want to host a copy on your own environment and/or make changes:
 # Usage
 1. Click on "Open PGN File"
 2. Navigate to the desired PGN file and then click on OK
-3. Place a checkmark next to any desired features (such as random, flipped, play both sides)
+3. Activate any desired features (such as random, flipped, play both sides)
 4. When ready, click on start and the first puzzle in the set will be displayed and you can make your first move.
 5. When the puzzle/game is finished, the next puzzle/game in the set will be automatically loaded
 6. When the set of puzzles/games is complete, your final stats will be displayed.
@@ -178,7 +178,7 @@ Note: The round value is the only field that will require manual entry after pas
 ## Copy results to clipboard
 By default, when you complete a set your performance is automatically copied to the clipboard which is useful for pasting into a new row of a spreadsheet containing your prior results.  It is recommended you download the CSV on your first run through and then open in Excel or Google Sheets.  With the spreadsheet open, you can then simply paste your results to a new line.  If needed, you can always re-copy your performance back to the clipboard by clicking on the "Copy results to clipboard" button on the results screen.
 
-You can disable the automatic copying of the data to the clipboard via the settings menu.
+You can disable the automatic copying of the data to the clipboard via the settings menu.  If you have not activated permission for the browser to access the clipboard this feature will be disabled.
 
 # Settings & Customization
 
