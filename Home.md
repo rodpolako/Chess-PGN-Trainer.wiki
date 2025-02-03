@@ -206,6 +206,7 @@ Built with the help of the following projects:
 * [chessboardjs](https://github.com/oakmac/chessboardjs/) chessboard.js is a standalone JavaScript Chess Board. It is designed to be "just a board" and expose a powerful API so that it can be used in different ways.
 * [lichess-org/lila](https://github.com/lichess-org/lila/tree/master) Lila (li[chess in sca]la) is a free online chess game server focused on realtime gameplay and ease of use.
 * [jQuery MiniColors](https://github.com/claviska/jquery-minicolors) A tiny color picker built on jQuery.
+* [Bootstrap](https://getbootstrap.com/) Powerful, extensible, and feature-packed frontend toolkit. Build and customize with Sass, utilize prebuilt grid system and components, and bring projects to life with powerful JavaScript plugins.
 
 # Possible ideas for improvements / features / roadmap
 
