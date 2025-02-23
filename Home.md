@@ -87,15 +87,18 @@ Here is an example PGN created using the analysis board from [chess.com](https:/
 
 1. Kf6 Kh7 2. Qf7+ Kh8 3. Qg7# 1-0
 ```
-The same puzzle created in [Lichess](https://lichess.org) via the analysis board generates the following file and also works with this tool. 
+The same puzzle created in [Lichess](https://lichess.org) via the *analysis board* generates the following file and also works with this tool. 
 
-**Note:** there is no "Event" tag generated so you would need to add this tag if you want to label the puzzle.  Otherwise it works the same.
 ```
 [Variant "From Position"]
 [FEN "7k/8/8/3Q1K2/8/8/8/8 w - - 0 1"]
 
 1. Kf6 Kh7 2. Qf7+ Kh8 3. Qg7#
 ```
+
+**Note:** there is no "Event" tag generated so you would need to add this tag if you want to label the puzzle.  Otherwise it works the same.
+
+If you want to use Lichess, create a study and put the puzzle in there.  Upon exporting the PGN, Lichess will add an Event tag with the study & chapter name.  As an example, "Chapter 1" in a study called "Study 1" will produce a PGN with the event tag "Study 1: Chapter 1"
 
 Use the "Open PGN file" button to open this file and you can practice this puzzle.  
 
