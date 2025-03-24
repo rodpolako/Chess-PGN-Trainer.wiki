@@ -224,7 +224,6 @@ Built with the help of the following projects:
 * Support for touch/tap moves on mobile.
 * Support for more PGN tags such as the Seven Tag Roster (STR)?
 * Reporting capabilities such as graphs/charts replicating what I'm currently doing in Excel.
-* Sound effects when moving the pieces, capturing, etc.
 * Localisation support to enable the app to be used in different languages.
 
 ### Functionality ###
