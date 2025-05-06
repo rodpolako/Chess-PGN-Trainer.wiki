@@ -2,7 +2,7 @@
 Online tool that opens chess PGN files and allows the user to practice the moves.  This tool is to help with drilling, ***as efficiently as possible***, a set group of puzzles/games in an appropriately configured PGN file. Once the set is complete, the player sees how many errors they made as well as how long the set took to complete.
 
 The original design goal was to help with implementing a learning approach where a player repeatedly completes the same series of puzzles, striving to reduce both errors and time needed with each round.
-The idea for this came from a recommendation by Dan Heisman (https://www.danheisman.com/recommended-books.html) on how to practice tactics puzzles.  In the article, Dan strongly recommends the idea of "repeatedly going through the book faster and faster until you can get 85%+ within 10-15 seconds". You can read about my own results following this approach using this tool [here](https://www.chess.com/forum/view/for-beginners/applying-dan-heismans-guide-to-using-chess-tactics-for-students).
+The idea for this came from a recommendation by Dan Heisman (https://www.danheisman.com/recommended-books.html) on how to practice tactics puzzles.  In the article, Dan strongly recommends the idea of "repeatedly going through the book faster and faster until you can get 85%+ within 10-15 seconds". 
 
 Since then, the tool has grown and can now be used to:
 * Practice puzzles
@@ -13,7 +13,7 @@ See the sample PGN files in the /examples folder for more information.  The samp
 
 [A live online copy of tool is available here](https://rodpolako.github.io/)
 
-![Screenshot 1 - Main Screen](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main/screenshots/screenshot.png)
+![Screenshot 1 - Main Screen](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//public/screenshots/screenshot.png)
 # Features
 This tool has a number of features that you might find useful:
 * Auto move to next puzzle - Automatically advances to the next puzzle/game upon completion of the current one.  This can be disabled via the use of the "Next button" option.
@@ -39,6 +39,7 @@ This tool has a number of features that you might find useful:
 * Support for variations.  PGN files can have any number of variations within and the tool will treat each one as a separate puzzle.  This is useful for puzzles with multiple responses by the opponent as well as for practicing openings.  See the example PGN files for more information.
 * Sound effects (move, capture, check, checkmate, and error). By default these are turned off to prevent distraction but can be enabled in the Settings menu
 * Experimental text to speech to have the computer say the moves. It currently has an issue due to the speed of the computer moves where your move won't get said since the computer plays the next move immediately and that will cancel the current speech and start the next one. Works fine when playing both sides. By default it is also disabled. Works best in Chrome.
+* Integration with Lichess studies.  You can access your studies on Lichess and drill a chapter or an entire study directly without the need to download a pgn.
 
 # Setup Instructions
 If you just want to use the trainer and and not bother hosting the page yourself, you can just use the live link [here](https://rodpolako.github.io/).  The latest version of the trainer will always be hosted there.
@@ -65,7 +66,7 @@ Once a test group is completed, tool displays the following performance informat
 * Average time per puzzle/game (Calculated)
 * Error rate (Calculated)
 
-![Screenshot 2  - Results](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main/screenshots/screenshot2.png)
+![Screenshot 2  - Results](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//public/screenshots/screenshot2.png)
 
 
 # The PGN File format
@@ -189,7 +190,7 @@ You can disable the automatic copying of the data to the clipboard via the setti
 ## Custom board color ##
 You can specify the exact color you would like for both the light and dark squares via the settings menu. Clicking on either value will display a color picker which you can use to select your color.  Clicking anywhere else will close the color picker.  If you have a specific RGB value in mind, you can simply type or paste it in instead.  
 
-![Screenshot 3 - Color Picker](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main/screenshots/screenshot3.png)
+![Screenshot 3 - Color Picker](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//public/screenshots/screenshot3.png)
 
 ## Custom piece sets ##
 You can change the piece set by choosing another option from the dropdown. If you are hosting this application on your own server, you can add additional piece sets by following the instructions in the piece-list.js file. 
@@ -208,6 +209,23 @@ Turn this on in order to hear sound effects.  Default is off.
 
 ## Say Moves ##
 **Experimental** - Turn this on to have the computer say the moves. Default is off.
+
+# Lichess study integration #
+You can now drill directly from your Lichess studies.  All you need to do is enter in your user ID and personal access token in the relevant section of the settings menu.  Once that is complete, the "Lichess Studies" button will become available.  Click on that button and the program will download a list of all the studies associated with your user ID. (Note: this can take a while if you have a very large number of studies). From the list that displays, click on any study to download a list of all the chapters within that study.  You will then have the option to drill any specific chapter or the entire study itself. 
+
+## How to get a Lichess API token ##
+A Lichess API token is not the same as your Lichess password.  It is a special password that is designed to allow for direct communication to Lichess. If you haven't created a token yet, please visit [this page](https://lichess.org/account/oauth/token/create) to generate a token:
+
+Make sure you have "Read private studies and broadcasts" enabled when you generate the token.
+
+![Screenshot 4 - Lichess Token API Generation](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//src/components/lichess/pat.png)
+
+Once you have the token, copy & paste it into settings and then try again.
+
+**Note: An API token is required for loading unlisted and private studies.  If you are only using public studies, then you don't need a token, just your Lichess user ID.** 
+
+	
+
 
 # References
 Built with the help of the following projects:
