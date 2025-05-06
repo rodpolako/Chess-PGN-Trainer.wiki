@@ -216,16 +216,13 @@ You can now drill directly from your Lichess studies.  All you need to do is ent
 ## How to get a Lichess API token ##
 A Lichess API token is not the same as your Lichess password.  It is a special password that is designed to allow for direct communication to Lichess. If you haven't created a token yet, please visit [this page](https://lichess.org/account/oauth/token/create) to generate a token:
 
-Make sure you have "Read private studies and broadcasts" enabled when you generate the token.
+Make sure you have "Read private studies and broadcasts" enabled when you generate the token. The "token description" can be anything you'd like as it is for your convenience. 
 
 ![Screenshot 4 - Lichess Token API Generation](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//src/components/lichess/pat.png)
 
 Once you have the token, copy & paste it into settings and then try again.
 
 **Note: An API token is required for loading unlisted and private studies.  If you are only using public studies, then you don't need a token, just your Lichess user ID.** 
-
-	
-
 
 # References
 Built with the help of the following projects:
