@@ -159,9 +159,21 @@ To use this tag and force which side the user plays just add a ```[MoveColor "w"
 Some PGNs contain data that the parser does not handle well.  If you are having difficulty opening a file, remove non-essential components and try again.  
 
 ## Error loading PGN file
-If you have an issue opening a specific PGN file the app will display a pop up and indicate the issue that the parser has found.  It will also show you how many games/puzzles were successfully loaded prior to the error.  For example, if the app tells you that 5 puzzles/games were loaded successfully, then the issue is with the sixth puzzle/game in the PGN.  Use the error message to help guide you on fixing the issue with the sixth puzzle/game and then try loading it again.
+If you have an issue opening a specific PGN file the app will display a pop up and indicate the issue that the parser has found.  The error message will provide detailed information on where in the PGN the error was encountered. The error message will show the line and column number where the error occurred.  It will also show the exact character preceded with a double-asterisk along with some of the surrounding content of the PGN.  
 
-# Download to CSV
+As an example, if you had a PGN with a typo for a move (in this case Kq1), attempting to load the file will return the following:
+```
+SyntaxError: Expected "@", "x", or [a-h] but "q" found.
+
+Error at line 38, column 14:
+36: [PlyCount "3"]
+37: 
+38: 1... Bd5 2. K**q1 (2. h3 Bxe4+) 2... Bxe4 *
+```
+To fix your PGN, all you need to do is open the file in a file editor and go to the indicated line and character.  In this example I would go to the 38th line of this file and fix the issue at the 14th character.
+
+
+# Download to CSV #
 Upon completion of a set you will have the option to download a CSV file of your performance via the "Download to CSV" button on the results screen.  This file can then be opened up in spreadsheet programs like Excel or Google Sheets and can function as a way to keep track of your progress.  By default, the CSV file will include all the header information so you know what each column contains.  You can disable the headers for subsequent entries via the settings menu.  
 
 The CSV file contains the following columns:
@@ -180,10 +192,50 @@ The CSV file contains the following columns:
 
 Note: The round value is the only field that will require manual entry after pasting. The idea is that you would manually increase the number for each row for a specific PGN file.  For example, if a given PGN is run for the first time, you would set the round value to 1.  On the next run of the same PGN, you would paste the second results below the first set and you would record 2 for the round.  In this way, you would be able to track your progress for a given PGN file over time.
 
-## Copy results to clipboard
+## Copy results to clipboard ##
 By default, when you complete a set your performance is automatically copied to the clipboard which is useful for pasting into a new row of a spreadsheet containing your prior results.  It is recommended you download the CSV on your first run through and then open in Excel or Google Sheets.  With the spreadsheet open, you can then simply paste your results to a new line.  If needed, you can always re-copy your performance back to the clipboard by clicking on the "Copy results to clipboard" button on the results screen.
 
 You can disable the automatic copying of the data to the clipboard via the settings menu.  If you have not activated permission for the browser to access the clipboard this feature will be disabled.
+
+# Lichess study integration #
+## Usage ##
+You can drill directly from your Lichess studies. All you need to do is enter in your user ID and personal access token in the relevant section of the settings menu. Once that is complete, the "Lichess Studies" button will become available.  Click on that button and the program will download a list of all the studies associated with your user ID. (Note: this can take a while if you have a very large number of studies). You can use the "Load Studies" button at any time to refresh the list of available studies.
+
+![Screenshot - Lichess Study Listing](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//src/components/lichess/screenshots/study-listing.png)
+
+Clicking on a study will open a listing of all the chapters for that study. At the top of each chapter listing is the option "This entire study" which you can use to drill the entire study.  Otherwise, click on the desired chapter you want to drill and it will load.
+
+Click on the study to collapse the list of chapters. The list of chapters will refresh every time you click to open a chapter listing.
+
+Clicking on any chapter (or "This entire study") will load the latest version. Changes made to the study in Lichess will be visible the next time you load the study or chapter.
+
+## How to get a Lichess API token ##
+A Lichess API token is not the same as your Lichess password.  It is a special password that is designed to allow for direct communication to Lichess. If you haven't created a token yet, please visit [https://lichess.org/account/oauth/token/create](https://lichess.org/account/oauth/token/create) to generate a token:
+
+Make sure you have "Read private studies and broadcasts" enabled when you generate the token. The "token description" can be anything you'd like as it is for your convenience. 
+
+![Screenshot 4 - Lichess Token API Generation](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//src/components/lichess/pat.png)
+
+Once you have the token, copy & paste it into settings and then try again.
+
+**Note: An API token is required for loading unlisted and private studies.  If you are only using public studies, then you don't need a token, just your Lichess user ID.** 
+
+## Troubleshooting ##
+### No studies available ###
+If there are no studies for a given user you will see the following message. 
+
+![Screenshot - Lichess No Studies Available](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//src/components/lichess/screenshots/no-studies-available.png)
+
+To resolve this, either create a public study or modify a private study to be public.
+
+### Unable to access study ###
+If a study is listed but permission for "Share & Export" has not been set, you will see the following message when attempting to click on the study to get the chapter list:
+
+![Screenshot - Lichess No Permission to access study](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//src/components/lichess/screenshots/export-permissions-message.png)
+
+To resolve this, go to the study in Lichess and in the options screen, make sure that the permission for "Share & Export" is set to anything *other* than "Nobody".
+
+![Screenshot - Lichess Set Permission to access study](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//src/components/lichess/screenshots/export-permissions-setting.png)
 
 # Settings & Customization
 
@@ -209,20 +261,6 @@ Turn this on in order to hear sound effects.  Default is off.
 
 ## Say Moves ##
 **Experimental** - Turn this on to have the computer say the moves. Default is off.
-
-# Lichess study integration #
-You can now drill directly from your Lichess studies.  All you need to do is enter in your user ID and personal access token in the relevant section of the settings menu.  Once that is complete, the "Lichess Studies" button will become available.  Click on that button and the program will download a list of all the studies associated with your user ID. (Note: this can take a while if you have a very large number of studies). From the list that displays, click on any study to download a list of all the chapters within that study.  You will then have the option to drill any specific chapter or the entire study itself. 
-
-## How to get a Lichess API token ##
-A Lichess API token is not the same as your Lichess password.  It is a special password that is designed to allow for direct communication to Lichess. If you haven't created a token yet, please visit [this page](https://lichess.org/account/oauth/token/create) to generate a token:
-
-Make sure you have "Read private studies and broadcasts" enabled when you generate the token. The "token description" can be anything you'd like as it is for your convenience. 
-
-![Screenshot 4 - Lichess Token API Generation](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//src/components/lichess/pat.png)
-
-Once you have the token, copy & paste it into settings and then try again.
-
-**Note: An API token is required for loading unlisted and private studies.  If you are only using public studies, then you don't need a token, just your Lichess user ID.** 
 
 # References
 Built with the help of the following projects:
