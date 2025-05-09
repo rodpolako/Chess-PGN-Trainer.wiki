@@ -220,6 +220,41 @@ Once you have the token, copy & paste it into settings and then try again.
 
 **Note: An API token is required for loading unlisted and private studies.  If you are only using public studies, then you don't need a token, just your Lichess user ID.** 
 
+## Embedded PGN commands to set default settings ##
+Much like the above section where default settings for app (such as always randomize) can be set via the use of PGN Tags, the same holds for Lichess studies.  There is a difference however.  Lichess does not allow the use of custom tags in their studies but they ***do*** allow the use of embedded commands via comments.  
+
+In order to set a option for the app you need to go to the first chapter in the study and enter in one or more of the following commands as a **comment** before the first move.
+```
+[%PGNTrainerRandomize 1]
+[%PGNTrainerBothSides 1]
+[%PGNTrainerOppositeSide 1]
+[%PGNTrainerFlipped 1]
+[%PGNTrainerNextButton 1]
+```
+The definitions and rules are the same as for the tags but note the presence of the % sign as well as the absence of the quotation marks.
+
+These can be chained together. As an example, if you wanted a study to always randomize **and** flip the board, you would put the following command in a single line as a comment at the beginning of the study.
+
+```
+[%PGNTrainerRandomize 1][%PGNTrainerFlipped 1]
+```
+
+Additionally, just like the PGN tag above, the MoveColor tag can be used at the start of any chapter. The commands are:
+```
+[%MoveColor b]
+[%MoveColor w]
+```
+
+### Important Notes ###
+There are a few points to know with using embedded commands in Lichess studies:
+1. Once you click away from the comment (such as going to another chapter), the command will be ***hidden*** and no longer visible. It will still be in data and usable by this app, but no longer visible. 
+2. Adding a comment with these commands will overwrite any previous commands.  They do not stack.  Therefore, if you want to add more setting defaults, your command will need to include all the desired settings via chaining, not just the latest ones.
+3. At this time, with the exception of using the "Clear Annotations" option in the chapter options, there doesn't appear to be any way to completely remove the command itself in the data. This is something to consider if you heavily annotate your studies.  If you want to turn off a previously chosen option without using the nuclear "Clear Annotations" option, just put in a new command with a value of zero.  For example, if you had set a chapter previously to always randomize and you no longer want that as a default, you can just put the following command in the comment field at the beginning of the chapter:
+```
+[%PGNTrainerRandomize 0]
+```
+This change will be active the next time you select the study. In this example, the randomize option will no longer automatically be turned on.
+
 ## Troubleshooting ##
 ### No studies available ###
 If there are no studies for a given user you will see the following message. 
