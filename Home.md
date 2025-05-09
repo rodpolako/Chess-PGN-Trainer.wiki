@@ -199,15 +199,15 @@ You can disable the automatic copying of the data to the clipboard via the setti
 
 # Lichess study integration #
 ## Usage ##
-You can drill directly from your Lichess studies. All you need to do is enter in your user ID and personal access token in the relevant section of the settings menu. Once that is complete, the "Lichess Studies" button will become available.  Click on that button and the program will download a list of all the studies associated with your user ID. (Note: this can take a while if you have a very large number of studies). You can use the "Load Studies" button at any time to refresh the list of available studies.
+You can drill directly from your Lichess studies. All you need to do is enter in your user ID and (optionally) personal access token in the relevant section of the settings menu. Once that is complete, the "Lichess Studies" button will become available.  Click on that button and the program will download a list of all the studies associated with your user ID. (Note: this can take a while if you have a very large number of studies). You can use the "Load Studies" button at any time to refresh the list of available studies.
 
 ![Screenshot - Lichess Study Listing](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//src/components/lichess/screenshots/study-listing.png)
 
 Clicking on a study will open a listing of all the chapters for that study. At the top of each chapter listing is the option "This entire study" which you can use to drill the entire study.  Otherwise, click on the desired chapter you want to drill and it will load.
 
-Click on the study to collapse the list of chapters. The list of chapters will refresh every time you click to open a chapter listing.
+Click on the study name again to collapse the list of chapters. The list of chapters will refresh every time you click to open a chapter listing.
 
-Clicking on any chapter (or "This entire study") will load the latest version. Changes made to the study in Lichess will be visible the next time you load the study or chapter.
+Clicking on any chapter (or "This entire study") will load the latest version. Changes made to the study in Lichess will be visible the next time you load the study or chapter.  Once loaded, set any desired options and then click on "Start".
 
 ## How to get a Lichess API token ##
 A Lichess API token is not the same as your Lichess password.  It is a special password that is designed to allow for direct communication to Lichess. If you haven't created a token yet, please visit [https://lichess.org/account/oauth/token/create](https://lichess.org/account/oauth/token/create) to generate a token:
