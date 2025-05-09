@@ -212,7 +212,7 @@ Clicking on any chapter (or "This entire study") will load the latest version. C
 ## How to get a Lichess API token ##
 A Lichess API token is not the same as your Lichess password.  It is a special password that is designed to allow for direct communication to Lichess. If you haven't created a token yet, please visit [https://lichess.org/account/oauth/token/create](https://lichess.org/account/oauth/token/create) to generate a token:
 
-Make sure you have "Read private studies and broadcasts" enabled when you generate the token. The "token description" can be anything you'd like as it is for your convenience. 
+Make sure you have "Read private studies and broadcasts" enabled when you generate the token. The "token description" can be anything you'd like as it is for your convenience. Alternatively, you can use [this link](https://lichess.org/account/oauth/token/create?scopes[]=study:read&description=Chess+PGN+Trainer+Token) to take you to the API token page with the correct options pre-selected.
 
 ![Screenshot 4 - Lichess Token API Generation](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//src/components/lichess/pat.png)
 
