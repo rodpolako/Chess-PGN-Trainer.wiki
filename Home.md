@@ -225,7 +225,7 @@ Alternatively, you can use [this link](https://lichess.org/account/oauth/token/c
 ## Embedded PGN commands to set default settings ##
 Much like the above section where default settings for app (such as always randomize) can be set via the use of PGN Tags, the same holds for Lichess studies.  There is a difference however.  Lichess does not allow the use of custom tags in their studies but they ***do*** allow the use of embedded commands via comments.  
 
-In order to set a option for the app you need to go to the first chapter in the study and enter in one or more of the following commands as a **comment** before the first move.
+In order to set an option for the app you need to go to the first chapter in the study and enter in one or more of the following commands as a **comment** before the first move.
 ```
 [%PGNTrainerRandomize 1]
 [%PGNTrainerBothSides 1]
