@@ -1,4 +1,4 @@
-# Overview
+# Chess PGN Trainer
 Online tool that opens chess PGN files and allows the user to practice the moves.  This tool is to help with drilling, ***as efficiently as possible***, a set group of puzzles/games in an appropriately configured PGN file. Once the set is complete, the player sees how many errors they made as well as how long the set took to complete.
 
 The original design goal was to help with implementing a learning approach where a player repeatedly completes the same series of puzzles, striving to reduce both errors and time needed with each round.
@@ -9,12 +9,14 @@ Since then, the tool has grown and can now be used to:
 * Practice openings for black or white
 * Practice entire games (useful for learning full games or for playing solitaire chess such as "Guess the Move")
 
-See the sample PGN files in the /examples folder for more information.  The samples include puzzles, openings for both white and black, as well as some famous games to practice.  Also included is a PGN of a slighly modified [Aman Hambleton's reset mate](https://www.youtube.com/watch?v=XAlcDWQ6iTM) for those who want to practice that sequence along with the same sequence mirrored for black pieces.
+See the sample PGN files in the /examples folder for more information.  The samples include puzzles, openings for both white and black, as well as some famous games to practice.  
+
+Also included is a PGN of a slightly modified [Aman Hambleton's reset mate](https://www.youtube.com/watch?v=XAlcDWQ6iTM) for those who want to practice that sequence along with the same sequence mirrored for black pieces.  The PGN also highlights some of the annotation features available including embedding a YouTube video as well as comments during the move sequence.
 
 [A live online copy of tool is available here](https://rodpolako.github.io/)
 
-![Screenshot 1 - Main Screen](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//public/screenshots/screenshot.png)
-# Features
+![screenshot](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//public/screenshots/screenshot.png)
+## Features
 This tool has a number of features that you might find useful:
 * Auto move to next puzzle - Automatically advances to the next puzzle/game upon completion of the current one.  This can be disabled via the use of the "Next button" option.
 * Play both sides - Allows the player to play both sides of the puzzle/game
@@ -37,23 +39,41 @@ This tool has a number of features that you might find useful:
 **Note:** The annotation panel will only be available on screens wider than 992 pixels (1024 or higher recommended).
 * Ability to set the piece movement speed
 * Support for variations.  PGN files can have any number of variations within and the tool will treat each one as a separate puzzle.  This is useful for puzzles with multiple responses by the opponent as well as for practicing openings.  See the example PGN files for more information.
-* Sound effects (move, capture, check, checkmate, and error). By default these are turned off to prevent distraction but can be enabled in the Settings menu
-* Experimental text to speech to have the computer say the moves. It currently has an issue due to the speed of the computer moves where your move won't get said since the computer plays the next move immediately and that will cancel the current speech and start the next one. Works fine when playing both sides. By default it is also disabled. Works best in Chrome.
-* Integration with Lichess studies.  You can access your studies on Lichess and drill a chapter or an entire study directly without the need to download a pgn.
+* Sound effects (move, capture, check, checkmate, and error).  By default these are turned off to prevent distraction but can be enabled in the Settings menu
+* **Experimental** text to speech to have the computer say the moves.  It currently has an issue due to the speed of the computer moves where your move won't get said since the computer plays the next move immediately and that will cancel the current speech and start the next one.  Works fine when playing both sides.  By default it is also disabled.  Works best in Chrome.
+* Integration with Lichess studies.  You can access your studies on Lichess and drill a chapter or an entire study directly without the need to download a pgn. See the [Wiki](https://github.com/rodpolako/Chess-PGN-Trainer/wiki#lichess-study-integration) on how exactly to use this feature.
 
-# Setup Instructions
+## Setup Instructions
 If you just want to use the trainer and and not bother hosting the page yourself, you can just use the live link [here](https://rodpolako.github.io/).  The latest version of the trainer will always be hosted there.
 
 If you want to host a copy on your own environment and/or make changes:
 1. Download & extract the zip into a folder and start a web server from there.
 2. In a browser, point to ```index.html```.  On my own setup, the URL is ```localhost:8000/index.html``` but may be different for your setup.  Refer to your web server for details.
 
-# Usage
+### Docker
+
+To build the Docker image locally using the example Dockerfile, pull the git repository and use the following command:
+
+```sh
+docker build --no-cache -t chess-pgn-trainer -f ./docker/Dockerfile ./docker
+```
+
+This will build the Docker image with the latest version of the repository.
+
+Once the image is built, you can run the container using the example docker-compose.yml file in the repository:
+
+```sh
+docker compose -f ./docker/docker-compose.yml up -d
+```
+
+Then navigate to http://your-server-ip:3000 in your browser to access the page.
+
+## Usage
 1. Click on "Open PGN File"
 2. Navigate to the desired PGN file and then click on OK
 3. Activate any desired features (such as random, flipped, play both sides)
 4. When ready, click on start and the first puzzle in the set will be displayed and you can make your first move.
-5. When the puzzle/game is finished, the next puzzle/game in the set will be automatically loaded
+5. When the puzzle/game is finished, the next puzzle/game in the set will be automatically loaded. This is the default action unless you select the "next button" option.  If you used the "next button" option, click on the next button to proceed to the next puzzle.
 6. When the set of puzzles/games is complete, your final stats will be displayed.
 7. You can pause any time if you need to step away.
 8. If you get stuck you can get a hint by clicking the hint button.
@@ -66,8 +86,7 @@ Once a test group is completed, tool displays the following performance informat
 * Average time per puzzle/game (Calculated)
 * Error rate (Calculated)
 
-![Screenshot 2  - Results](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//public/screenshots/screenshot2.png)
-
+![screenshot](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//public/screenshots/screenshot2.png)
 
 # The PGN File format
 
@@ -267,7 +286,7 @@ If there are no studies for a given user you will see the following message.
 To resolve this, either create a public study or modify a private study to be public.
 
 ### Unable to access study ###
-If a study is listed but permission for "Share & Export" has not been set, you will see the following message when attempting to click on the study to get the chapter list:
+If a study is listed but permission for "Share & Export" has been set to "Nobody", you will see the following message when attempting to click on the study to get the chapter list:
 
 ![Screenshot - Lichess No Permission to access study](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//src/components/lichess/screenshots/export-permissions-message.png)
 
