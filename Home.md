@@ -159,7 +159,7 @@ You can use any combination of the above tags.  Just insert the desired tag(s) a
 **Note** The only exception is selecting both "Play both sides" and "Play opposite side" at the same time (which is nonsensical). Any PGN file setting both of these options via the custom tags will have them both ignored. In this situation, update your PGN to remove one of these tags in order to set "Play both sides" **OR** "Play opposite side".
 
 ## The MoveColor Tag
-* Support for a custom ```MoveColor``` PGN tag has been added which gives the ability to specify color to move when FEN indicates otherwise. This is used when puzzles are mixed where they **sometimes** make the first move to show you the move that led to the puzzle position.  If ALL puzzles in a set provide the first move and expect you to solve from the second (like Lichess), then the already existing "play opposite side" & "flipped" feature combo handles this and you don't need to have a separate tag.
+* Support for a custom ```MoveColor``` PGN tag has been added which gives the ability to specify color to move when FEN indicates otherwise. This is used when puzzles are mixed where they <ins>**sometimes**</ins> make the first move to show you the move that led to the puzzle position.  If ALL puzzles in a set provide the first move and expect you to solve from the second (like Lichess), then the already existing "play opposite side" & "flipped" feature combo handles this and you don't need to have a separate tag.
 
 The presence of this tag in a game will override the FEN.  Note:  Unlike the other tags which just go to the top of the file, this tag is at a per game level so it needs to be with the other tags for each game you need this functionality for.
 
@@ -229,6 +229,9 @@ Click on the study name again to collapse the list of chapters. The list of chap
 Clicking on any chapter (or "This entire study") will load the latest version. Changes made to the study in Lichess will be visible the next time you load the study or chapter.  Once loaded, set any desired options and then click on "Start".
 
 ## How to get a Lichess API token ##
+> [!NOTE]
+> Note: An API token is only required for loading unlisted and private studies.  If you are only using public studies, then you don't need a token, just your Lichess user ID.
+
 A Lichess API token is not the same as your Lichess password.  It is a special password that is designed to allow for direct communication to Lichess. If you haven't created a token yet, please visit [https://lichess.org/account/oauth/token/create](https://lichess.org/account/oauth/token/create) to generate a token:
 
 Make sure you have "Read private studies and broadcasts" enabled when you generate the token. The "token description" can be anything you'd like as it is for your convenience. 
@@ -239,7 +242,7 @@ Once you have the token, copy & paste it into settings and then try again.
 
 Alternatively, you can use [this link](https://lichess.org/account/oauth/token/create?scopes[]=study:read&description=Chess+PGN+Trainer+Token) to take you to the API token page with the correct options pre-selected.
 
-**Note: An API token is required for loading unlisted and private studies.  If you are only using public studies, then you don't need a token, just your Lichess user ID.** 
+
 
 ## Embedded PGN commands to set default settings ##
 Much like the above section where default settings for app (such as always randomize) can be set via the use of PGN Tags, the same holds for Lichess studies.  There is a difference however.  Lichess does not allow the use of custom tags in their studies but they ***do*** allow the use of embedded commands via comments.  
@@ -266,16 +269,17 @@ Additionally, just like the PGN tag above, the MoveColor tag can be used at the 
 [%MoveColor w]
 ```
 
-### Important Notes ###
-There are a few points to know with using embedded commands in Lichess studies:
-1. Once you click away from the comment (such as going to another chapter), the command will be ***hidden*** and no longer visible. It will still be in data and usable by this app, but no longer visible. 
-2. Adding a comment with these commands will overwrite any previous commands.  They do not stack.  Therefore, if you want to add more setting defaults, your command will need to include all the desired settings via chaining, not just the latest ones.
-3. You can still have actual comments at the beginning of the chapter.  Just insert the command in front of any comments.  The command will then be hidden but your comments will still be visible.
-4. At this time, with the exception of using the "Clear Annotations" option in the chapter options, there doesn't appear to be any way to completely remove the command itself in the data. This is something to consider if you heavily annotate your studies.  If you want to turn off a previously chosen option without using the nuclear "Clear Annotations" option, just put in a new command with a value of zero.  For example, if you had set a chapter previously to always randomize and you no longer want that as a default, you can just put the following command in the comment field at the beginning of the chapter:
-```
-[%PGNTrainerRandomize 0]
-```
-This change will be active the next time you select the study. In this example, the randomize option will no longer automatically be turned on.
+
+> [!IMPORTANT]
+> There are a few points to know with using embedded commands in Lichess studies:
+> 1. Once you click away from the comment (such as going to another chapter), the command will be ***hidden*** and no longer visible. It will still be in data and usable by this app, but no longer visible. 
+> 2. Adding a comment with these commands will overwrite any previous commands.  They do not stack.  Therefore, if you want to add more setting defaults, your command will need to include all the desired settings via chaining, not just the latest ones.
+> 3. You can still have actual comments at the beginning of the chapter.  Just insert the command in front of any comments.  The command will then be hidden but your comments will still be visible.
+> 4. At this time, with the exception of using the "Clear Annotations" option in the chapter options, there doesn't appear to be any way to completely remove the command itself in the data. This is something to consider if you heavily annotate your studies.  If you want to turn off a previously chosen option without using the nuclear "Clear Annotations" option, just put in a new command with a value of zero.  For example, if you had set a chapter previously to always randomize and you no longer want that as a default, you can just put the following command in the comment field at the beginning of the chapter:
+> ```
+> [%PGNTrainerRandomize 0]
+> ```
+> This change will be active the next time you select the study. In this example, the randomize option will no longer automatically be turned on.
 
 ## Troubleshooting ##
 ### No studies available ###
@@ -283,7 +287,7 @@ If there are no studies for a given user you will see the following message.
 
 ![Screenshot - Lichess No Studies Available](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//src/components/lichess/screenshots/no-studies-available.png)
 
-To resolve this, either create a public study or modify a private study to be public.
+To resolve this, create a study and set it to public or use a PAT to access private studies.
 
 ### Unable to access study ###
 If a study is listed but permission for "Share & Export" has been set to "Nobody", you will see the following message when attempting to click on the study to get the chapter list:
