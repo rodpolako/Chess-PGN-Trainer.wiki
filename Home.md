@@ -117,8 +117,8 @@ The same puzzle created in [Lichess](https://lichess.org) via the *analysis boar
 
 1. Kf6 Kh7 2. Qf7+ Kh8 3. Qg7#
 ```
-
-**Note:** there is no "Event" tag generated so you would need to add this tag if you want to label the puzzle.  Otherwise it works the same.
+> [!NOTE]
+> There is no "Event" tag generated so you would need to add this tag if you want to label the puzzle.  Otherwise it works the same.
 
 If you want to use Lichess, create a study and put the puzzle in there.  Upon exporting the PGN, Lichess will add an Event tag with the study & chapter name.  As an example, "Chapter 1" in a study called "Study 1" will produce a PGN with the event tag "Study 1: Chapter 1"
 
@@ -156,7 +156,8 @@ The value of the tag has to be 1 in order to activate.  Any other value or omiss
 
 You can use any combination of the above tags.  Just insert the desired tag(s) at the top of the PGN.  
 
-**Note** The only exception is selecting both "Play both sides" and "Play opposite side" at the same time (which is nonsensical). Any PGN file setting both of these options via the custom tags will have them both ignored. In this situation, update your PGN to remove one of these tags in order to set "Play both sides" **OR** "Play opposite side".
+> [!NOTE]
+> The only exception is selecting both "Play both sides" and "Play opposite side" at the same time (which is nonsensical). Any PGN file setting both of these options via the custom tags will have them both ignored. In this situation, update your PGN to remove one of these tags in order to set "Play both sides" **OR** "Play opposite side".
 
 ## The MoveColor Tag
 * Support for a custom ```MoveColor``` PGN tag has been added which gives the ability to specify color to move when FEN indicates otherwise. This is used when puzzles are mixed where they <ins>**sometimes**</ins> make the first move to show you the move that led to the puzzle position.  If ALL puzzles in a set provide the first move and expect you to solve from the second (like Lichess), then the already existing "play opposite side" & "flipped" feature combo handles this and you don't need to have a separate tag.
@@ -209,7 +210,8 @@ The CSV file contains the following columns:
 | avgtime | The average time spent per puzzle | 
 | errorrate | The average error rate | 
 
-Note: The round value is the only field that will require manual entry after pasting. The idea is that you would manually increase the number for each row for a specific PGN file.  For example, if a given PGN is run for the first time, you would set the round value to 1.  On the next run of the same PGN, you would paste the second results below the first set and you would record 2 for the round.  In this way, you would be able to track your progress for a given PGN file over time.
+> [!NOTE]
+> The round value is the only field that will require manual entry after pasting. The idea is that you would manually increase the number for each row for a specific PGN file.  For example, if a given PGN is run for the first time, you would set the round value to 1.  On the next run of the same PGN, you would paste the second results below the first set and you would record 2 for the round.  In this way, you would be able to track your progress for a given PGN file over time.
 
 ## Copy results to clipboard ##
 By default, when you complete a set your performance is automatically copied to the clipboard which is useful for pasting into a new row of a spreadsheet containing your prior results.  It is recommended you download the CSV on your first run through and then open in Excel or Google Sheets.  With the spreadsheet open, you can then simply paste your results to a new line.  If needed, you can always re-copy your performance back to the clipboard by clicking on the "Copy results to clipboard" button on the results screen.
