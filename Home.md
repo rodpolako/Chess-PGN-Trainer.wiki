@@ -220,7 +220,7 @@ You can disable the automatic copying of the data to the clipboard via the setti
 
 # Lichess study integration #
 ## Usage ##
-You can drill directly from your Lichess studies. All you need to do is enter in your user ID and (optionally) personal access token in the relevant section of the settings menu. Once that is complete, the "Lichess Studies" button will become available.  Click on that button and the program will download a list of all the studies associated with your user ID. (Note: this can take a while if you have a very large number of studies). You can use the "Load Studies" button at any time to refresh the list of available studies.
+You can drill directly from your Lichess studies via the "Library" button. All you need to do is enter in your user ID and (optionally) personal access token in the relevant section of the settings menu. Once that is complete, the "Lichess Studies" library entry button will populate with all the studies associated with your user ID. (Note: this can take a while if you have a very large number of studies). You can use the "Load Studies" button at any time to refresh the list of available studies.
 
 ![Screenshot - Lichess Study Listing](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//src/components/lichess/screenshots/study-listing.png)
 
