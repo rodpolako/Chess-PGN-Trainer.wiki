@@ -337,9 +337,9 @@ Built with the help of the following projects:
 # Possible ideas for improvements / features / roadmap
 
 ### Visual/UI ###
-* Support for touch/tap moves on mobile.
+* Replacing the current board with Chessground.  This would add support for touch/tap moves, better mobile support as well as the ability to draw arrows/circles directly on the board.
 * Support for more PGN tags such as the Seven Tag Roster (STR)?
-* Reporting capabilities such as graphs/charts replicating what I'm currently doing in Excel.
+* Reporting/Tracking capabilities such as graphs/charts replicating what I'm currently doing in Excel.
 * Localisation support to enable the app to be used in different languages.
 
 ### Functionality ###
