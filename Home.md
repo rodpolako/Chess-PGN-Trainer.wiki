@@ -119,8 +119,8 @@ The same puzzle created in [Lichess](https://lichess.org) via the *analysis boar
 ```
 > [!NOTE]
 > There is no "Event" tag generated so you would need to add this tag if you want to label the puzzle.  Otherwise it works the same.
-
-If you want to use Lichess, create a study and put the puzzle in there.  Upon exporting the PGN, Lichess will add an Event tag with the study & chapter name.  As an example, "Chapter 1" in a study called "Study 1" will produce a PGN with the event tag "Study 1: Chapter 1"
+>
+> If you want Lichess to create event tags, create a study and put the puzzle in there.  Upon exporting the PGN, Lichess will add an Event tag with the study & chapter name.  As an example, "Chapter 1" in a study called "Study 1" will produce a PGN with the event tag "Study 1: Chapter 1"
 
 Use the "Open PGN file" button to open this file and you can practice this puzzle.  
 
