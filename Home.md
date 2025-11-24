@@ -23,7 +23,6 @@ This tool has a number of features that you might find useful:
 * Randomize - Presents the puzzles/games in the set in a random order
 * Flipped - Allows you to play the puzzle/game from the other side of the board.  May help to develop sense when a given tactic is being used on you.
 * Play Opposite Side - Allows the player to go second instead and makes the computer play the first move from the PGN.  There are two use cases for this feature: 
-
 <div style="padding-left: 2em;"><ol><li>When the puzzles you have all include the move prior to the puzzle position.  This will make the app play the first move and then you finish it from there.</li>
 <li>When you want to practice opening defenses instead of puzzles.  For example, if you wanted to practice a defense as black, load a PGN with the move order you want to practice and this feature will play as white and play the moves in the PGN while you play the response.  Recommended that you use the Flipped option in conjunction with this one.</li></ol></div>
 
@@ -37,7 +36,7 @@ This tool has a number of features that you might find useful:
 * Ability to specify custom board colors either by manual entry or color picking 
 * Dark mode  
 * Ability to copy results to clipboard ready to paste into a spreadsheet such as Google Sheets or Microsoft Excel. 
-* Ability to export results to CSV file along with setting to include the headers
+* Ability to export results to CSV file
 * Ability to add additional piece sets (either PNG for SVG) for hosted instances only.  Not available on github.io page.
 * Support for annotations - Comments in PGN files will display in the annotation panel to the left of the board (or underneath in portrait mode).  Annotations can use HTML tags so the PGN comments can be fully featured with things like headings, bullets, bold, italics, links, thumbnails, video, etc. If present, annotations will display while completing the puzzle.  Board-level annotations, like circles and arrows is included and can be disabled via settings.  
 **Note:** Annotations are best seen in a desktop environment with a standard display. The visible space for comments may be constrained when using the app in portrait mode (such as when on a phone).
@@ -46,6 +45,7 @@ This tool has a number of features that you might find useful:
 * Sound effects (move, capture, check, checkmate, and error).  By default these are turned off to prevent distraction but can be enabled in the Settings menu
 * **Experimental** text to speech to have the computer say the moves.  It currently has an issue due to the speed of the computer moves where your move won't get said since the computer plays the next move immediately and that will cancel the current speech and start the next one.  Works fine when playing both sides.  By default it is also disabled.  Works best in Chrome.
 * Integration with Lichess studies.  You can access your studies on Lichess and drill a chapter or an entire study directly without the need to download a pgn. See the [Wiki](https://github.com/rodpolako/Chess-PGN-Trainer/wiki#lichess-study-integration) on how exactly to use this feature.
+* Ability to set a maximium move depth (ply)
 
 ## Setup Instructions
 If you just want to use the trainer and and not bother hosting the page yourself, you can just use the live link [here](https://rodpolako.github.io/).  The latest version of the trainer will always be hosted there.
@@ -155,8 +155,10 @@ The available tags are:
 * ```[PGNTrainerRandomize "1"]``` - This will check the "Randomize" option
 * ```[PGNTrainerFlipped "1"]``` - This will check the "Flipped" option
 * ```[PGNTrainerNextButton "1"]``` - This will check the "Next button" option
+* ```[PGNTrainerMaxDepth "1"]``` - This will set the maximum depth of the variations (default is unlimited - valid values between 3 - 49)
+* ```[PGNTrainerAutoStart "1"]``` - This will force the run to begin immediately without needing to click on Start
 
-The value of the tag has to be 1 in order to activate.  Any other value or omission of the tag entirely will be ignored.
+With the exception of the max depth tag, the value of the tag has to be 1 in order to activate.  Any other value or omission of the tag entirely will be ignored.
 
 You can use any combination of the above tags.  Just insert the desired tag(s) at the top of the PGN.  
 
@@ -198,7 +200,7 @@ To fix your PGN, all you need to do is open the file in a file editor and go to 
 
 
 # Download to CSV #
-Upon completion of a set you will have the option to download a CSV file of your performance via the "Download to CSV" button on the results screen.  This file can then be opened up in spreadsheet programs like Excel or Google Sheets and can function as a way to keep track of your progress.  By default, the CSV file will include all the header information so you know what each column contains.  You can disable the headers for subsequent entries via the settings menu.  
+The app will keep a record of every run you complete in the current session (ie: until you close your browser) and upon completion of a set you will have the option to download a CSV file of your all the session's performances in one batch via the "Download to CSV" button on the results screen.  This file can then be opened up in spreadsheet programs like Excel or Google Sheets and can function as a way to keep track of your progress.  By default, the CSV file will include all the header information so you know what each column contains.  You can disable the headers for subsequent entries via the settings menu.
 
 The CSV file contains the following columns:
 | Column Name   | Description   |
@@ -260,6 +262,8 @@ In order to set an option for the app you need to go to the first chapter in the
 [%PGNTrainerOppositeSide 1]
 [%PGNTrainerFlipped 1]
 [%PGNTrainerNextButton 1]
+[%PGNTrainerMaxDepth 0]
+[%PGNTrainerAutoStart 1]
 ```
 The definitions and rules are the same as for the tags but note the presence of the % sign as well as the absence of the quotation marks.
 
@@ -317,6 +321,9 @@ You can change the piece set by choosing another option from the dropdown. If yo
 ## Piece speed ##
 You can adjust the speed of the pieces via the slider available in the settings menu.  Move the slider towards "slow" to make the pieces move slower and "fast" to make the moves happen nearly instantly.
 
+## Max Depth ##
+This setting allows you to limit the length (in terms of ply) of the lines you are drilling against.  Useful when using this app to practice openings and you want to limit just how far the trainer will test you.  Note that this setting is for the **entire set** in the PGN or Lichess Study and **does** change the number of lines/puzzles to be tested if you reduce the depth to the point where lines become duplicates.  If duplicates are found, then the app will only test on the first instance.  You can set a depth between 3 and 49.  This setting applies to all files/studies opened.  If you only want to modify a specific file or study, use the PGN tags described above to override this setting.
+
 ## Dark mode ##
 Turn this feature on in order to use the application in dark mode.
 
@@ -329,6 +336,10 @@ Turn this on in order to hear sound effects.  Default is off.
 ## Say Moves ##
 **Experimental** - Turn this on to have the computer say the moves. Default is off.
 
+## Display YouTube video in annotation panel ##
+By default, the app will automatically embedded video to annotation section when a valid YouTube link is included in the PGN file. Just put in the YouTube link directly in the PGN and the app will automatically display it.  Note that videos will only display on medium or larger screens.  On mobile or small displays it will not be visible. Turn this setting off so that YouTube links will display just like any other link instead if desired.
+
+
 # References
 Built with the help of the following projects:
 * [chess.js](https://github.com/jhlywa/chess.js) chess.js is a TypeScript chess library used for chess move generation/validation, piece placement/movement, and check/checkmate/stalemate detection - basically everything but the AI.
@@ -337,16 +348,16 @@ Built with the help of the following projects:
 * [lichess-org/lila](https://github.com/lichess-org/lila/tree/master) Lila (li[chess in sca]la) is a free online chess game server focused on realtime gameplay and ease of use.
 * [jQuery MiniColors](https://github.com/claviska/jquery-minicolors) A tiny color picker built on jQuery.
 * [Bootstrap](https://getbootstrap.com/) Powerful, extensible, and feature-packed frontend toolkit. Build and customize with Sass, utilize prebuilt grid system and components, and bring projects to life with powerful JavaScript plugins.
+* [Linkify](https://github.com/nfrasser/linkifyjs) JavaScript plugin for finding links in plain-text and converting them to HTML <a> tags.
 
 # Possible ideas for improvements / features / roadmap
 
 ### Visual/UI ###
 * Replacing the current board with Chessground.  This would add support for touch/tap moves, better mobile support as well as the ability to draw arrows/circles directly on the board.
-* Support for more PGN tags such as the Seven Tag Roster (STR)?
 * Reporting/Tracking capabilities such as graphs/charts replicating what I'm currently doing in Excel.
 * Localisation support to enable the app to be used in different languages.
 
 ### Functionality ###
 * User data storage to save progress and allow for resuming progress through a set if the browser is closed.
-* Add a way to organize all the PGNs I want to test as part of a larger structure so that I would be able to choose from a defined list which includes the info on the PGN file to use along with the desired settings.
+* Add a way to organize all the PGNs I want to test as part of a larger structure so that I would be able to choose from a defined list which includes the info on the PGN file to use along with the desired settings.  This would also include multiple Lichess studies from different sources.
 * Connected with the point above, maybe introduce some sort of spaced repetition capability or have the tool automatically drill you from the list based on when last drilled or performance. Look at maybe using the Anki library for this.  Need to work out the data storage situation first.
