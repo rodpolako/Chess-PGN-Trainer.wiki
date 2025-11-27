@@ -92,6 +92,10 @@ Once a test group is completed, tool displays the following performance informat
 
 ![screenshot](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//public/screenshots/screenshot2.png)
 
+If you made any errors, you will two additional options.  The first allows you to retest immediately on just the variations you failed.  The second allows you to download a PGN of the errors for later study.
+
+![screenshot](https://github.com/rodpolako/Chess-PGN-Trainer/blob/main//public/screenshots/screenshot4.png)
+
 # The PGN File format
 
 PGN Files need only three parts:
