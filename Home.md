@@ -341,7 +341,7 @@ Turn this on in order to hear sound effects.  Default is off.
 **Experimental** - Turn this on to have the computer say the moves. Default is off.
 
 ## Display YouTube video in annotation panel ##
-By default, the app will automatically embedded video to annotation section when a valid YouTube link is included in the PGN file. Just put in the YouTube link directly in the PGN and the app will automatically display it.  Note that videos will only display on medium or larger screens.  On mobile or small displays it will not be visible. Turn this setting off so that YouTube links will display just like any other link instead if desired.
+By default, the app will automatically embed video in the annotation section when a valid YouTube link is included in the PGN file. Just put in the YouTube link directly in the PGN and the app will automatically display it.  Note that videos will only display on medium or larger screens.  On mobile or small displays it will not be visible. Turn this setting off so that YouTube links will display just like any other link instead if desired.
 
 
 # References
