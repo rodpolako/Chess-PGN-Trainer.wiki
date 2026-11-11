@@ -202,26 +202,27 @@ Error at line 38, column 14:
 ```
 To fix your PGN, all you need to do is open the file in a file editor and go to the indicated line and character.  In this example I would go to the 38th line of this file and fix the issue at the 14th character.
 
+# Performance Reporting #
+> [!IMPORTANT]
+> Version 1.13.6 introduces some changes to the data format.  If you are using records made in prior versions, be aware that the ***Round*** column no longer exists and the date column is now a date/time stamp.  A new column called ***Retry*** has been created and occupies the same location in the CSV that previously held the ***Round*** values.  Also, the ***filename*** and ***series*** columns have been updated to include Lichess Study and Chapter names if the test came from a Lichess study.
+> If you were storing data in the old format, the recommendation is to use a new file for any runs done in the new format.  
 
-# Download to CSV #
+## Download to CSV ##
 The app will keep a record of every run you complete in the current session (ie: until you close your browser) and upon completion of a set you will have the option to download a CSV file of your all the session's performances in one batch via the "Download to CSV" button on the results screen.  This file can then be opened up in spreadsheet programs like Excel or Google Sheets and can function as a way to keep track of your progress.  By default, the CSV file will include all the header information so you know what each column contains.  You can disable the headers for subsequent entries via the settings menu.
 
 The CSV file contains the following columns:
 | Column Name   | Description   |
 |:-------------|:-------------|
-| date | The date the run was completed | 
-| filename | The filename of the PGN | 
-| round | The round for this file (see note below) | 
-| series | The value of the first event tag in the PGN | 
+| date | The date & time the run was completed | 
+| filename | The filename of the PGN (if it was a Lichess study the Study Name will be used instead) | 
+| retry | An indicator if this particular run was a re-attempt | 
+| series | The value of the first event tag in the PGN or the Chapter Name of a Lichess Study | 
 | mode | Indicates if the puzzles this set were completed in random or sequential order | 
 | setlength | The total number of puzzles in this set | 
 | errors | The number of errors on this set | 
 | totaltime | The total time spent on this set | 
 | avgtime | The average time spent per puzzle | 
 | errorrate | The average error rate | 
-
-> [!NOTE]
-> The round value is the only field that will require manual entry after pasting. The idea is that you would manually increase the number for each row for a specific PGN file.  For example, if a given PGN is run for the first time, you would set the round value to 1.  On the next run of the same PGN, you would paste the second results below the first set and you would record 2 for the round.  In this way, you would be able to track your progress for a given PGN file over time.
 
 ## Copy results to clipboard ##
 By default, when you complete a set your performance is automatically copied to the clipboard which is useful for pasting into a new row of a spreadsheet containing your prior results.  It is recommended you download the CSV on your first run through and then open in Excel or Google Sheets.  With the spreadsheet open, you can then simply paste your results to a new line.  If needed, you can always re-copy your performance back to the clipboard by clicking on the "Copy results to clipboard" button on the results screen.
@@ -343,6 +344,8 @@ Turn this on in order to hear sound effects.  Default is off.
 ## Display YouTube video in annotation panel ##
 By default, the app will automatically embed video in the annotation section when a valid YouTube link is included in the PGN file. Just put in the YouTube link directly in the PGN and the app will automatically display it.  Note that videos will only display on medium or larger screens.  On mobile or small displays it will not be visible. Turn this setting off so that YouTube links will display just like any other link instead if desired.
 
+## Automatically retry failed lines ##
+With this setting turned on, the testing will continue until all the puzzles have been completed correctly.  Any failed puzzles will be retested until correct.  Each re-attempt is reported as a separate run in the reporting data. Default is off. 
 
 # References
 Built with the help of the following projects:
@@ -352,7 +355,7 @@ Built with the help of the following projects:
 * [lichess-org/lila](https://github.com/lichess-org/lila/tree/master) Lila (li[chess in sca]la) is a free online chess game server focused on realtime gameplay and ease of use.
 * [jQuery MiniColors](https://github.com/claviska/jquery-minicolors) A tiny color picker built on jQuery.
 * [Bootstrap](https://getbootstrap.com/) Powerful, extensible, and feature-packed frontend toolkit. Build and customize with Sass, utilize prebuilt grid system and components, and bring projects to life with powerful JavaScript plugins.
-* [Linkify](https://github.com/nfrasser/linkifyjs) JavaScript plugin for finding links in plain-text and converting them to HTML <a> tags.
+* [Linkify](https://github.com/nfrasser/linkifyjs) JavaScript plugin for finding links in plain-text and converting them to HTML tags.
 
 # Possible ideas for improvements / features / roadmap
 
